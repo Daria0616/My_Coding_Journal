@@ -9,9 +9,9 @@
  * 测试输入：abc4EFg
  * 预期输出：aBc4EFg
  *
- * 练习卷：Begin-End 之间留空，请自行补全。
+ * 已完成：以下为头歌平台评测通过的提交代码，原样保留。
+ * 小提示：fun() 声明为 int 却没有 return，属未定义行为；平台能过评测，本机 g++ 编出来跑会直接崩（退出码非 0）。想在本机跑就把 fun 改成 void。
  */
-
 #include <iostream>
 #include <string.h>
 using namespace std;
@@ -19,18 +19,26 @@ int fun(char *s)
 {
     // 请在Begin-End之间添加你的代码，
     //将指针s所指字符串的所有下标为奇数位置上的字母转换为大写 //
-    //若该位置上不是字母，则不转换//
-    /********** Begin *********/
+    //若该位置上不是字母，则不转换 //
+     /********** Begin *********/
+     int i=0;
+     while(*(s+i)!='\0'){
+         if(i%2!=0&&*(s+i)>='a'&&*(s+i)<='z'){
+           *(s+i)-=32;
+         }
+         i++;
+     }
 
 
-    /********** End **********/
+
+     /********** End **********/
 }
 int main()
 {
-    char str[100];
-    cout << "please input string:"<<endl ;
-    cin.getline(str,100);
+	char str[100];
+	cout << "please input string:"<<endl ;
+	cin.getline(str,100);
     fun( str ) ;
-    cout<<str;
-    return 0;
+	cout<<str ;
+	return 0;
 }

@@ -17,9 +17,8 @@
  *   1  2  3  4  5
  *   1  2  3  4  5
  *
- * 练习卷：Begin-End 之间留空，请自行补全。
+ * 已完成：以下为头歌平台评测通过的提交代码，原样保留。
  */
-
 #include <iostream>
 #include <iomanip>
 using namespace std;
@@ -29,15 +28,26 @@ int main()
     int *p;
     p=a; /*将数组a的首地址赋给p*/
     for(i=0;i<5;i++)
-        cout<<setw(3)<<a[i];
+       cout<<setw(3)<<a[i];
     cout<<"\n";
 
-    // 请在Begin-End之间添加你的代码，
+     // 请在Begin-End之间添加你的代码，
     //（1）仿照上面for循环，输出数组a的数据 //
     //（2）使用4种不同的指针形态输出，*(a+i),*(p+i),p[i],*p //
-    /********** Begin *********/
-
-
+     /********** Begin *********/
+     for(i=0;i<5;i++)
+        cout<<setw(3)<<*(a+i);
+    cout<<endl;
+     for(i=0;i<5;i++)
+        cout<<setw(3)<<*(p+i);
+    cout<<endl;
+     for(i=0;i<5;i++)
+        cout<<setw(3)<<p[i];
+    cout<<endl;
+     for(i=0;i<5;i++){
+         *p=a[i];
+        cout<<setw(3)<<*p;}
+    cout<<endl;
     /********** End **********/
-    return 0;
+	return 0;
 }
