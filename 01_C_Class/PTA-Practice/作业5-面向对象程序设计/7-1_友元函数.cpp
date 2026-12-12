@@ -16,6 +16,42 @@
  *
  * 输出样例：
  * 91.5
- *
- * 练习卷：解答代码留空，自行完成。
  */
+
+#include <iostream>
+using namespace std;
+class student{
+private:
+    int id;
+    double score;
+public:
+    student(){
+        id=0;
+        score=0.0;
+    }
+    student(int i,double s){
+        id=i;
+        score=s;
+    }
+    friend double average(student *p,int count);
+};
+double average(student *p,int count){
+    if(count==0)
+        return 0.0;
+    double sum=0.0;
+    for(int i=0;i<count;++i)
+        sum+=p[i].score;
+    return sum/count;
+}
+int main(){
+    student students[100];
+    int id;
+    int count=0;
+    while(cin>>id&&id!=0){
+        double score;
+        cin>>score;
+        students[count++]=student(id,score);
+    }
+    cout<<average(students,count)<<endl;
+    return 0;
+}

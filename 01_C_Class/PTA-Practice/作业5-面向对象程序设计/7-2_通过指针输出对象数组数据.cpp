@@ -21,6 +21,37 @@
  * 103 70
  * 104 60
  * 105 50
- *
- * 练习卷：解答代码留空，自行完成。
  */
+
+#include <iostream>
+using namespace std;
+class Student{
+private:
+    int id;
+    int score;
+public:
+    Student(){
+        id=0;
+        score=0;
+    }
+    void input(){
+        cin>>id>>score;
+    }
+    void display() const{
+        cout<<id<<" "<<score<<endl;
+    }
+};
+int main(){
+    Student students[5];
+    Student *p=students;
+    for (int i=0;i<5;i++){
+        p->input();
+        p++;
+    }
+    p=students;
+    for (int i=0;i<5;i++){
+        p->display();
+        p++;
+    }
+    return 0;
+}

@@ -12,6 +12,38 @@
  * 输出样例：
  * 350
  * 70
- *
- * 练习卷：解答代码留空，自行完成。
  */
+
+#include <iostream>
+using namespace std;
+class Student{
+private:
+    int score;
+    static int totalScore;
+    static int count;
+public:
+    Student(int s){
+        score=s;
+        totalScore+=s;
+        count++;
+    }
+    static int getTotalScore(){
+        return totalScore;
+    }
+    static int getAverage(){
+        if(count==0)
+            return 0;
+        return totalScore/count;
+    }
+};
+int Student::totalScore=0;
+int Student::count=0;
+int main(){
+    int score;
+    for(int i=0;i<5;i++)
+        if(cin>>score)
+            Student s(score);
+    cout<<Student::getTotalScore()<<endl;
+    cout<<Student::getAverage()<<endl;
+    return 0;
+}

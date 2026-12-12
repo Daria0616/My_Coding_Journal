@@ -21,6 +21,49 @@
  * Age: 18
  * Score: 85.5
  * Zhang san's Birthday Wish: 期末考试取得好成绩！
- *
- * 练习卷：解答代码留空，自行完成。
  */
+
+#include <iostream>
+#include <string>
+using namespace std;
+class Student{
+private:
+    string name;
+    int age;
+    double score;
+    string wish;
+public:
+    Student(string n,int a,double s){
+        name=n;
+        age=a;
+        score=s;
+    }
+    void SetBirthdayWish(string w){
+        wish=w;
+    }
+    void PrintBirthdayWish(){
+        cout<<name<<"'s Birthday Wish: "<<wish<<endl;
+    }
+    void PrintInfo(){
+        cout<<"Student Info:"<<endl;
+        cout<<"Name: "<<name<<endl;
+        cout<<"Age: "<<age<<endl;
+        cout<<"Score: "<<score<<endl;
+    }
+};
+int main(){
+    string name,wish;
+    int age;
+    double score;
+    getline(cin,name);
+    cin>>age;
+    cin>>score;
+    cin.ignore();
+    getline(cin,wish);
+    Student student(name,age,score);
+    student.SetBirthdayWish(wish);
+    cout<<endl;
+    student.PrintInfo();
+    student.PrintBirthdayWish();
+    return 0;
+}
