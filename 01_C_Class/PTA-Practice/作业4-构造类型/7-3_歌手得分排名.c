@@ -25,38 +25,103 @@
  * 1 189 1
  * 1 189 3
  * 3 187 2
+ *
+ * 做法说明：
+ * 下面是结构体做法：把一名歌手的编号 id 和总分 score 打包成一个 Singer 结构体，
+ * 排序时直接整体交换结构体变量；原数组做法（两个平行数组 sum / id）见文末注释块。
  */
 
 #include <stdio.h>
-int main(){
-    int m,n;
-    scanf("%d%d",&n,&m);
-    int sum[11]={0};
-    int id[11];
-    for (int i=1;i<=n;i++)
-        id[i]=i;
-     for (int r=0;r<m;r++)
-         for (int i=1;i<=n;i++){
-             int s;
-             scanf("%d",&s);
-             sum[i]+=s;
-         }
-    for (int i=1;i<=n;i++){
-        int pos=i;
-        for (int j=i+1;j<=n;j++){
-            int a=id[pos],b=id[j];
-            if (sum[b]>sum[a]||(sum[b]==sum[a]&&b<a))
-                pos=j;
-        }
-        int t=id[i];
-        id[i]=id[pos];
-        id[pos]=t;
+
+/* 结构体：一名歌手的编号与总得分 */
+typedef struct {
+    int id;
+    int score;
+} Singer;
+
+int main()
+{
+    int n, m;
+    scanf("%d%d", &n, &m);
+
+    Singer s[11];
+    for (int i = 1; i <= n; i++) {
+        s[i].id = i;
+        s[i].score = 0;
     }
-     for (int i=1;i<=n;i++){
-         int rk=i;
-         if (i>1&&sum[id[i]]==sum[id[i-1]])
-             rk=rk-1;
-         printf("%d %d %d\n",rk,sum[id[i]],id[i]);
-     }
+
+    /* 读入 m 轮得分，累加到对应歌手的总分 */
+    for (int r = 0; r < m; r++) {
+        for (int i = 1; i <= n; i++) {
+            int x;
+            scanf("%d", &x);
+            s[i].score += x;
+        }
+    }
+
+    /* 选择排序：总分降序；总分相同时编号小的排在前面 */
+    for (int i = 1; i <= n; i++) {
+        int pos = i;
+        for (int j = i + 1; j <= n; j++) {
+            if (s[j].score > s[pos].score ||
+                (s[j].score == s[pos].score && s[j].id < s[pos].id)) {
+                pos = j;
+            }
+        }
+        Singer t = s[i];
+        s[i] = s[pos];
+        s[pos] = t;
+    }
+
+    /* 输出：总分相同则沿用前一名次（并列） */
+    int preRank = 0;
+    for (int i = 1; i <= n; i++) {
+        int rk;
+        if (i > 1 && s[i].score == s[i - 1].score) {
+            rk = preRank;
+        } else {
+            rk = i;
+        }
+        printf("%d %d %d\n", rk, s[i].score, s[i].id);
+        preRank = rk;
+    }
     return 0;
 }
+
+/*
+ * ========== 原数组做法（两个平行数组，保留备查） ==========
+ *
+ * #include <stdio.h>
+ * int main(){
+ *     int m,n;
+ *     scanf("%d%d",&n,&m);
+ *     int sum[11]={0};
+ *     int id[11];
+ *     for (int i=1;i<=n;i++)
+ *         id[i]=i;
+ *      for (int r=0;r<m;r++)
+ *          for (int i=1;i<=n;i++){
+ *              int s;
+ *              scanf("%d",&s);
+ *              sum[i]+=s;
+ *          }
+ *     for (int i=1;i<=n;i++){
+ *         int pos=i;
+ *         for (int j=i+1;j<=n;j++){
+ *             int a=id[pos],b=id[j];
+ *             if (sum[b]>sum[a]||(sum[b]==sum[a]&&b<a))
+ *                 pos=j;
+ *         }
+ *         int t=id[i];
+ *         id[i]=id[pos];
+ *         id[pos]=t;
+ *     }
+ *      for (int i=1;i<=n;i++){
+ *          int rk=i;
+ *          if (i>1&&sum[id[i]]==sum[id[i-1]])
+ *              rk=rk-1;
+ *          printf("%d %d %d\n",rk,sum[id[i]],id[i]);
+ *      }
+ *     return 0;
+ * }
+ */
