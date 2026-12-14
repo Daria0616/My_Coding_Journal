@@ -125,3 +125,44 @@ int main()
  *     return 0;
  * }
  */
+
+/*
+ * ========== 平行数组版本（不用 struct，备选写法，保留备查） ==========
+ * 不定义结构体，用 score[] 和 id[] 两个平行数组：
+ * score[i] 存编号 i 的总分，id[] 存排序后的编号顺序，
+ * 排序时只交换 id[] 里的编号，分数靠 score[id[i]] 去取。
+ *
+ * #include <iostream>
+ * using namespace std;
+ *
+ * int main() {
+ *     int n, m;
+ *     cin >> n >> m;
+ *     int score[11] = {0};
+ *     int id[11];
+ *     for (int i = 1; i <= n; i++) id[i] = i;
+ *     for (int r = 0; r < m; r++)
+ *         for (int i = 1; i <= n; i++) {
+ *             int x; cin >> x;
+ *             score[i] += x;
+ *         }
+ *     for (int i = 1; i <= n; i++) {
+ *         int pos = i;
+ *         for (int j = i + 1; j <= n; j++) {
+ *             int a = id[pos], b = id[j];
+ *             if (score[b] > score[a] || (score[b] == score[a] && b < a))
+ *                 pos = j;
+ *         }
+ *         int t = id[i]; id[i] = id[pos]; id[pos] = t;
+ *     }
+ *     int preRank = 0;
+ *     for (int i = 1; i <= n; i++) {
+ *         int rk;
+ *         if (i > 1 && score[id[i]] == score[id[i-1]]) rk = preRank;
+ *         else rk = i;
+ *         cout << rk << " " << score[id[i]] << " " << id[i] << "\n";
+ *         preRank = rk;
+ *     }
+ *     return 0;
+ * }
+ */
