@@ -1,0 +1,218 @@
+[
+ {
+  "id": "2132709796562042882",
+  "title": "R4-1",
+  "q": "在C语言中，字符常量 'A' 在内存中占\n1 分\n个字节，字符串常量 \"A\" 占\n1 分\n个字节。",
+  "code": []
+ },
+ {
+  "id": "2132709796562042883",
+  "title": "R4-2",
+  "q": "设有如下声明和语句：\n\nint x=2, y, z=5;\n\nscanf(\"%d\", &y);\n\ny=z--||scanf(\"%d\", &z)&&x++;\n\n该程序段执行时，若从键盘输入的数据是4□3(□代表空格键)，则变量z的值为\n2 分\n。",
+  "code": []
+ },
+ {
+  "id": "2132709796562042884",
+  "title": "R4-3",
+  "q": "执行如下C语句后，x和y的值分别为\n1 分\n，\n1 分\n。（结果保留两位小数）\n\nfloat  x = (float) 10 / 3 ; \n\nfloat  y =  (float) (10 / 3) ;",
+  "code": []
+ },
+ {
+  "id": "2132709796562042885",
+  "title": "R4-4",
+  "q": "阅读下列程序代码，写出运行结果\n\n[ C ]\n复制内容\n格式\n全屏\n收起\n1\n2\n3\n4\n5\n6\n7\n8\n9\n▾\n#include<stdio.h>\nint main()\n{    \n    int a,b;\n    a=sizeof(3+5.0);        \n    b=sizeof 3+5.0;            \n    printf(\"%d,%d,%d\\n\",a,b,sizeof(\"china\"));\n    return 0;\n}\n\n运行结果为：\n\n2 分",
+  "code": []
+ },
+ {
+  "id": "2132709796562042886",
+  "title": "R4-5",
+  "q": "执行语句 printf(\"%d\", 1/2); 的输出结果是\n1 分\n；执行 printf(\"%f\", 1.0/2); 的输出结果是\n1 分\n。",
+  "code": []
+ },
+ {
+  "id": "2132709796562042887",
+  "title": "R4-6",
+  "q": "有以下程序\n     #include <stdio.h>\n     main()\n     { int  n=2, k=0;\n       while(k++&&n++>2) ;\n       printf(“%d %d\\n”,k,n) ;\n     }\n     程序运行后的输出结果是 k=\n1 分\n,   n=\n1 分",
+  "code": []
+ },
+ {
+  "id": "2132709796566237184",
+  "title": "R4-7",
+  "q": "若a是数值类型，则逻辑表达式（a==1）||（a!=1）的值是 \n2 分",
+  "code": []
+ },
+ {
+  "id": "2132709796566237185",
+  "title": "R4-8",
+  "q": "当a=1，b=3，c=5，d=4时，执行下面一段程序后，x的值为\n2 分\n。\nif(a<b)\nif(c<b)  x=1;\nelse\nif(a<c)\nif(b<d)  x=2;\nelse  x=3;\nelse  x=6;\nelse  x=7;",
+  "code": []
+ },
+ {
+  "id": "2132709796566237186",
+  "title": "R4-9",
+  "q": "执行下面的程序后，b 的值为 \n2 分\n\nint main( )\n{\n int a , b;\n for( a=1 , b=1 ; a<=100; a++)\n   { if(b>=20) break;\n     if(b%3 == 1)\n     { b+=3;\n       continue;\n     }\n     b-=5;\n   }\n}",
+  "code": []
+ },
+ {
+  "id": "2132709796566237187",
+  "title": "R4-10",
+  "q": "某函数有返回值，某次调用该函数结束后，该函数能够返回的值的个数为\n2 分\n个(填数字）。",
+  "code": []
+ },
+ {
+  "id": "2132709796566237188",
+  "title": "R4-11",
+  "q": "下列程序的输出结果是 \n2 分\n 。\n\n复制内容\n格式\n全屏\n收起\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\nvoid swap(int x, int y)\n{  \n    int  t;\n    t=x; x=y; y=t;\n    return;\n}\nvoid main(void)\n{  \n        int a=3, b=2;\n        swap(a, b);\n        printf(\"%d#%d#\", a, b);\n        return;\n}",
+  "code": []
+ },
+ {
+  "id": "2132709796566237189",
+  "title": "R4-12",
+  "q": "写出下列程序的运行结果\n2 分\n。\n\n复制内容\n格式\n全屏\n收起\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n#include <stdio.h>\nint x;                 \nint f( );\nint main(void)\n{\n    int a = 1;  \n\n\n    x = a;             \n    a = f( );          \n    {\n        int b = 2; \n        b = a + b;       \n        x = x + b;           \n    }\n    printf(\"%d %d\" , a, x );              /*%d和%d之间有1个空格*/\n\n\n    return 0;\n}\n\n\nint f( )\n{ \n    int x = 4;   \n\n\n    return x;\n}",
+  "code": []
+ },
+ {
+  "id": "2132709796566237190",
+  "title": "R4-13",
+  "q": "阅读以下程序并回答问题。\n\n复制内容\n格式\n全屏\n收起\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n#include<stdio.h>\nint f1(int n)\n{        static int r = 1;\n         return r = r * n;\n}\nint main(void)\n{     \n         int i;\n         for(i = 1; i <= 6; i++)\n                printf(\"%d\\n\", f1(i));\n         return 0;\n}\n\n\n\n（1）程序运行时，第2行输出   \n1 分\n  。\n\n（2）程序运行时，第4行输出    \n1 分\n   。",
+  "code": []
+ },
+ {
+  "id": "2132709796566237191",
+  "title": "R4-14",
+  "q": "写出以下程序的运行结果。\n\n复制内容\n格式\n全屏\n收起\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n#include <stdio.h>\nint f2(int n)\n{   \n    if(n == 1){\n        return 1;\n    }else{\n        return n * f2(n-1);\n        }\n}\nint main(void)\n{   \n     int i;\n         \n     for(i = 1; i <= 6; i++){\n         printf(\"%d\\n\", f2(i));\n     }\n                 \n     return 0;\n}\n\n第3行输出： \n1 分\n \n\n第5行输出：  \n1 分",
+  "code": []
+ },
+ {
+  "id": "2132709796566237192",
+  "title": "R4-15",
+  "q": "构成C语言程序的基本单位是\n2 分\n。",
+  "code": []
+ },
+ {
+  "id": "2132709796570431488",
+  "title": "R4-16",
+  "q": "C语言中的变量，按作用域范围可分为两种，即\n2 分\n 和全局变量。",
+  "code": []
+ },
+ {
+  "id": "2132709796570431489",
+  "title": "R4-17",
+  "q": "4-9.若定义float b[3][4];,则b数组中含有\n1 分\n个\n1 分\n类型的数组元素。",
+  "code": []
+ },
+ {
+  "id": "2132709796570431490",
+  "title": "R4-18",
+  "q": "4-10.要使一个数组a[5]中全部元素的值为0,可以定义为 \n2 分\n。",
+  "code": []
+ },
+ {
+  "id": "2132709796570431491",
+  "title": "R4-19",
+  "q": "4-11.一维字符数组str里存放着一个字符串，串的尾字符在数组中的下标位置用表达式可以表示为 \n2 分\n。",
+  "code": []
+ },
+ {
+  "id": "2132709796570431492",
+  "title": "R4-20",
+  "q": "若有声明“char a[3]= \"AB\"; char *p=a;”，执行语句“printf(\"%d\",p[2]);”后输出结果是\n2 分\n。",
+  "code": []
+ },
+ {
+  "id": "2132709796570431493",
+  "title": "R4-21",
+  "q": "定义 int a[5] = {1,2,3,4,5};，则 a[3] 的值是\n1 分\n，*(a+2) 的值是\n1 分\n。",
+  "code": []
+ },
+ {
+  "id": "2132709796574625792",
+  "title": "R4-22",
+  "q": "若有定义 struct Point { int x; int y; } p1 = {3,5}, p2;，则通过赋值 p2 = p1; 后，p2.x 的值是\n1 分\n，p2.y 的值是\n1 分\n。",
+  "code": []
+ },
+ {
+  "id": "2132709796574625793",
+  "title": "R4-23",
+  "q": "若有定义 char *s = \"C Language\";，则 s 是一个指向\n1 分\n的指针，该字符串在内存中占\n1 分\n个字节。",
+  "code": []
+ },
+ {
+  "id": "2132709796574625794",
+  "title": "R4-24",
+  "q": "若有定义 int a[2][3] = {{1,2,3},{4,5,6}};，则 a[1][2] 的值是\n1 分\n，*(*(a+1)+2) 的值是\n1 分\n。",
+  "code": []
+ },
+ {
+  "id": "2132709796574625795",
+  "title": "R4-25",
+  "q": "若有定义 int *p, a = 10; p = &a;，则 *p 的值是\n1 分\n，p 中存放的是\n1 分\n。",
+  "code": []
+ },
+ {
+  "id": "2132709796574625796",
+  "title": "R4-26",
+  "q": "字符串 \"Hello\" 的长度（不含结束符）是\n1 分\n，在内存中占\n1 分\n个字节。",
+  "code": []
+ },
+ {
+  "id": "2132709796574625797",
+  "title": "R4-27",
+  "q": "一个类中若包含另一个类的对象，这个对象称为\n2 分",
+  "code": []
+ },
+ {
+  "id": "2132709796574625798",
+  "title": "R4-28",
+  "q": "（2分）在面向对象的软件系统中，对象是基本的运行时实体，它既包含数据（属性），也包括作用于数据的\n2 分\n。",
+  "code": []
+ },
+ {
+  "id": "2132709796574625799",
+  "title": "R4-29",
+  "q": "静态数据成员初始化必须在\n2 分\n进行。",
+  "code": []
+ },
+ {
+  "id": "2132709796574625800",
+  "title": "R4-30",
+  "q": "在C++中，对象引用做函数参数要比\n2 分\n 做参数更普通。",
+  "code": []
+ },
+ {
+  "id": "2132709796574625801",
+  "title": "R4-31",
+  "q": "在C++中，每个类都有一个隐含的指针叫做\n2 分\n指针，该指针指向正在被成员函数操作的对象。",
+  "code": []
+ },
+ {
+  "id": "2132709796578820096",
+  "title": "R4-32",
+  "q": "以下程序的运行结果是\n2 分\n \n\n复制内容\n格式\n全屏\n收起\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n#include <iostream>\nusing namespace std;\nclass Sample\n{\n    public:\n        Sample(int i,int j){x=i;y=j;}\n             void disp()const{cout<<\"disp const\"<<endl;}\n        void disp(){cout<<\"disp\"<<endl;}\n    private:\n        int x,y;\n};\nint main()\n{\n    const Sample a1(4,11);\n    a1.disp();\n    return 0;\n}",
+  "code": []
+ },
+ {
+  "id": "2132709796578820097",
+  "title": "R4-33",
+  "q": "写出下面程序的执行结果。\n\n复制内容\n格式\n全屏\n收起\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n#include<iostream> \nusing namespace std;\nclass Cla \n{\n    static int n;\npublic:\n    Cla(){n++;}        \n    ~Cla(){n--;}    \n    static int get_n(){        return n;    }\n};\nint Cla::n=0;\n\n\nint main( )\n{\n    Cla *p=new Cla;\n    delete p;\n    cout<<\"n=\"<<Cla::get_n()<<endl;\n    return 0;\n}\n\n2 分",
+  "code": []
+ },
+ {
+  "id": "2132709796578820098",
+  "title": "R4-34",
+  "q": "如果类包含了一个或多个\n2 分\n，则它是抽象类。",
+  "code": []
+ },
+ {
+  "id": "2132709796578820099",
+  "title": "R4-35",
+  "q": "如果在类中定义了一个成员函数为\n2 分\n ，则表明在该继承层次链条的派生类中有可能重新定义这个成员函数的实现，即它可能被派生类的同名函数所覆盖。",
+  "code": []
+ },
+ {
+  "id": "2132709796578820100",
+  "title": "R4-36",
+  "q": "下面程序运行结果为\n2 分\n \n\n复制内容\n格式\n全屏\n收起\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n#include <iostream>\n#include <string.h>\nusing namespace std;\nclass Toy\n{\n        public:\n            Toy(char* _n) { strcpy (name,_n); count++;}\n            ~Toy(){ count--; }\n            char* GetName(){ return name; }\n            static int getCount(){ return count; }\n        private:\n            char name[10];\n            static int count;\n};\nint Toy::count=0;\nint main()\n{\n        Toy t1(\"Snoopy\"),t2(\"Mickey\"),t3(\"Barbie\");\n        cout<<t1.getCount()<<endl;\n        return 0;\n}",
+  "code": []
+ }
+]
